@@ -1,93 +1,191 @@
+const API = {
+    auth: "http://localhost:4001",
+    users: "http://localhost:4002"
+};
+
+const STORAGE_KEY = "pgLifeAuth";
+
+const getStoredAuth = () => {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY));
+    } catch (err) {
+        return null;
+    }
+};
+
+const setStoredAuth = (payload) => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+};
+
+const clearStoredAuth = () => {
+    localStorage.removeItem(STORAGE_KEY);
+};
+
+const updateNav = () => {
+    const auth = getStoredAuth();
+    const guestItems = document.querySelectorAll(".nav-guest");
+    const authItems = document.querySelectorAll(".nav-auth");
+    const nameEl = document.getElementById("nav-user-name");
+
+    if (auth && auth.user) {
+        guestItems.forEach((el) => el.classList.add("d-none"));
+        authItems.forEach((el) => el.classList.remove("d-none"));
+        if (nameEl) {
+            nameEl.textContent = auth.user.fullName || auth.user.email || "User";
+        }
+    } else {
+        guestItems.forEach((el) => el.classList.remove("d-none"));
+        authItems.forEach((el) => el.classList.add("d-none"));
+    }
+};
+
+const handleLogout = () => {
+    const logout = document.getElementById("logout-link");
+    if (!logout) return;
+    logout.addEventListener("click", (event) => {
+        event.preventDefault();
+        clearStoredAuth();
+        updateNav();
+        alert("Logged out successfully.");
+        window.location.href = "index.php";
+    });
+};
+
+const apiRequest = async (url, options = {}) => {
+    const response = await fetch(url, options);
+    const data = await response.json();
+    if (!response.ok) {
+        const message = data?.error?.message || "Something went wrong";
+        throw new Error(message);
+    }
+    return data;
+};
+
 window.addEventListener("load", function () {
+    updateNav();
+    handleLogout();
 
   //code corresponding to signup form...
   // --------------------------------------------------------
     var signup_form = document.getElementById("signup-form");
-    signup_form.addEventListener("submit", function (event) {
+    if (signup_form) {
+      signup_form.addEventListener("submit", async function (event) {
         // event.preventDefault();
-        var XHR = new XMLHttpRequest();
-        var form_data = new FormData(signup_form);
-
-        // Set up request
-        XHR.open("POST", "api/signup_submit.php");
-
-        // On success
-        XHR.addEventListener("load", function(event) {
-            document.getElementById("loading").style.display = 'none';
-
-            if( XHR.status === 200 ){
-              // Use this console.log code lines to check the response and debug the code
-              // console.log( "Response: " + XHR.response );
-              // console.log( "Response Text: " + XHR.responseText );
-
-              var response = JSON.parse(XHR.responseText);
-              if ( response.success ) {
-                  alert(response.message);
-                  window.location.href = "index.php";
-              }
-              else {
-                  alert(response.message);
-              }
-            }
-            else{
-              alert("Something Went wrong!");
-            }
-        });
-
-        // On error
-        XHR.addEventListener("error", on_error);
-
-        // Form data is sent with request
-        XHR.send(form_data);
-
-        document.getElementById("loading").style.display = 'block';
         event.preventDefault();
+        document.getElementById("loading").style.display = 'block';
+
+        const formData = new FormData(signup_form);
+        const payload = {
+            fullName: formData.get("full_name"),
+            phone: formData.get("phone"),
+            email: formData.get("email"),
+            password: formData.get("password"),
+            university: formData.get("college_name"),
+            gender: formData.get("gender")
+        };
+
+        try {
+            await apiRequest(`${API.auth}/auth/register`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: payload.email,
+                    password: payload.password
+                })
+            });
+
+            const loginData = await apiRequest(`${API.auth}/auth/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: payload.email,
+                    password: payload.password
+                })
+            });
+
+            const token = loginData.accessToken;
+
+            await apiRequest(`${API.users}/users/me`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    fullName: payload.fullName,
+                    phone: payload.phone,
+                    university: payload.university,
+                    bio: payload.gender ? `Gender: ${payload.gender}` : null
+                })
+            });
+
+            setStoredAuth({
+                token,
+                user: {
+                    email: payload.email,
+                    fullName: payload.fullName
+                }
+            });
+
+            updateNav();
+            alert("Account created successfully!");
+            window.location.href = "index.php";
+        } catch (err) {
+            alert(err.message);
+        } finally {
+            document.getElementById("loading").style.display = 'none';
+        }
     });
+    }
 
 
    //code corresponding to login form...
    // ----------------------------------------------------
    var login_form = document.getElementById("login-form");
-   login_form.addEventListener("submit", function (event) {
-       // event.preventDefault();
-       var XHR = new XMLHttpRequest();
-       var form_data = new FormData(login_form);
-
-       // Set up request
-       XHR.open("POST", "api/login_submit.php");
-
-       // On success
-       XHR.addEventListener("load", function(event) {
-           document.getElementById("loading").style.display = 'none';
-
-           if( XHR.status === 200 ){
-             // Use this console.log code lines to check the response and debug the code
-             console.log( "Response: " + XHR.response );
-             console.log( "Response Text: " + XHR.responseText );
-
-             var response = JSON.parse(XHR.responseText);
-             if ( response.success ) {
-                 alert(response.message);
-                 window.location.href = "index.php";
-             }
-             else {
-                 alert(response.message);
-             }
-           }
-           else{
-             alert("Something Went wrong!");
-           }
-       });
-
-       // On error
-       XHR.addEventListener("error", on_error);
-
-       // Form data is sent with request
-       XHR.send(form_data);
-
-       document.getElementById("loading").style.display = 'block';
+   if (login_form) {
+     login_form.addEventListener("submit", async function (event) {
        event.preventDefault();
+       document.getElementById("loading").style.display = 'block';
+
+       const formData = new FormData(login_form);
+       const payload = {
+           email: formData.get("email"),
+           password: formData.get("password")
+       };
+
+       try {
+           const loginData = await apiRequest(`${API.auth}/auth/login`, {
+               method: "POST",
+               headers: { "Content-Type": "application/json" },
+               body: JSON.stringify(payload)
+           });
+
+           const token = loginData.accessToken;
+           const profileData = await apiRequest(`${API.users}/users/me`, {
+               method: "GET",
+               headers: {
+                   Authorization: `Bearer ${token}`
+               }
+           });
+
+           setStoredAuth({
+               token,
+               user: {
+                   email: loginData.user.email,
+                   fullName: profileData.profile.fullName
+               }
+           });
+
+           updateNav();
+           alert("Login successful!");
+           window.location.href = "index.php";
+       } catch (err) {
+           alert(err.message);
+       } finally {
+           document.getElementById("loading").style.display = 'none';
+       }
    });
+   }
 });
 
 

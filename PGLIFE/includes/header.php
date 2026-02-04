@@ -13,48 +13,32 @@
         <div class="collapse navbar-collapse justify-content-end" id="my-navbar">
             <ul class="navbar-nav">
 
-              <?php
-               //Check if user is logged-in or not
-               //If not logged-in
-               if ( !isset($_SESSION["user_id"]) )
-                {
-              ?>
-                <li class="nav-item">
+                <li class="nav-item nav-guest">
                     <a class="nav-link" href="#" data-toggle="modal" data-target="#signup-modal">
                         <i class="fas fa-user"></i>Signup
                     </a>
                 </li>
-                <div class="nav-vl"></div>
-                <li class="nav-item">
+                <div class="nav-vl nav-guest"></div>
+                <li class="nav-item nav-guest">
                     <a class="nav-link" href="#" data-toggle="modal" data-target="#login-modal">
                         <i class="fas fa-sign-in-alt"></i>Login
                     </a>
                 </li>
-              <?php
-                }
-                else //If user is logged in
-                {
-              ?>
-                  <div class='nav-name'>
-                      Hi, <?php
-                      $first_name = explode(" ",$_SESSION["full_name"])[0];
-                      echo $first_name;
-                      ?>
-                  </div>
-                  <li class="nav-item">
+
+                <li class="nav-item nav-auth d-none">
+                    <span class="nav-name">Hi, <span id="nav-user-name">User</span></span>
+                </li>
+                <li class="nav-item nav-auth d-none">
                     <a class="nav-link" href="dashboard.php">
-                      <i class="fas fa-user"></i>Dashboard
+                        <i class="fas fa-user"></i>Dashboard
                     </a>
-                  </li>
-                  <div class="nav-vl"></div>
-                  <li class="nav-item">
-                    <a class="nav-link" href="logout.php">
-                      <i class="fas fa-sign-out-alt"></i>Logout
+                </li>
+                <div class="nav-vl nav-auth d-none"></div>
+                <li class="nav-item nav-auth d-none">
+                    <a class="nav-link" href="#" id="logout-link">
+                        <i class="fas fa-sign-out-alt"></i>Logout
                     </a>
-                  </li>
-              <?php
-                }
-              ?>
+                </li>
 
             </ul>
         </div>

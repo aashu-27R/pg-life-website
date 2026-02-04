@@ -1,0 +1,112 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: pg-life-db
+    environment:
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: pgpass
+      POSTGRES_DB: pglife
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d
+
+  auth:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE: auth
+    environment:
+      PORT: 4001
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: pguser
+      DB_PASSWORD: pgpass
+      DB_NAME: pglife
+      JWT_SECRET: dev-secret
+      TOKEN_EXPIRES_IN: 2h
+      USERS_SERVICE_URL: http://users:4002
+      INTERNAL_API_KEY: dev-internal-key
+      ALLOW_ADMIN_SEED: "true"
+    depends_on:
+      - postgres
+    ports:
+      - "4001:4001"
+
+  users:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE: users
+    environment:
+      PORT: 4002
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: pguser
+      DB_PASSWORD: pgpass
+      DB_NAME: pglife
+      JWT_SECRET: dev-secret
+      INTERNAL_API_KEY: dev-internal-key
+    depends_on:
+      - postgres
+    ports:
+      - "4002:4002"
+
+  listings:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE: listings
+    environment:
+      PORT: 4003
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: pguser
+      DB_PASSWORD: pgpass
+      DB_NAME: pglife
+      JWT_SECRET: dev-secret
+    depends_on:
+      - postgres
+    ports:
+      - "4003:4003"
+
+  bookings:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE: bookings
+    environment:
+      PORT: 4004
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: pguser
+      DB_PASSWORD: pgpass
+      DB_NAME: pglife
+      JWT_SECRET: dev-secret
+    depends_on:
+      - postgres
+    ports:
+      - "4004:4004"
+
+  reviews:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+      args:
+        SERVICE: reviews
+    environment:
+      PORT: 4005
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: pguser
+      DB_PASSWORD: pgpass
+      DB_NAME: pglife
+      JWT_SECRET: dev-secret
+    depends_on:
+      - postgres
+    ports:
+      - "4005:4005"

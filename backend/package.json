@@ -1,0 +1,24 @@
+{
+  "name": "pg-life-microservices",
+  "private": true,
+  "workspaces": [
+    "common",
+    "services/*"
+  ],
+  "scripts": {
+    "dev:auth": "npm run dev --workspace services/auth",
+    "dev:users": "npm run dev --workspace services/users",
+    "dev:listings": "npm run dev --workspace services/listings",
+    "dev:bookings": "npm run dev --workspace services/bookings",
+    "dev:reviews": "npm run dev --workspace services/reviews",
+    "lint": "echo 'Add linting when ready'",
+    "start:auth": "npm run start --workspace services/auth",
+    "start:users": "npm run start --workspace services/users",
+    "start:listings": "npm run start --workspace services/listings",
+    "start:bookings": "npm run start --workspace services/bookings",
+    "start:reviews": "npm run start --workspace services/reviews"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

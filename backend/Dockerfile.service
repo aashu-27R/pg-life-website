@@ -1,0 +1,24 @@
+FROM node:18-alpine
+
+ARG SERVICE
+ENV SERVICE=${SERVICE}
+ENV NODE_ENV=production
+
+WORKDIR /app
+
+COPY package.json package-lock.json* ./
+COPY common/package.json ./common/package.json
+COPY services/auth/package.json ./services/auth/package.json
+COPY services/users/package.json ./services/users/package.json
+COPY services/listings/package.json ./services/listings/package.json
+COPY services/bookings/package.json ./services/bookings/package.json
+COPY services/reviews/package.json ./services/reviews/package.json
+
+RUN npm install --omit=dev
+
+COPY common ./common
+COPY services ./services
+
+EXPOSE 4001 4002 4003
+
+CMD ["sh", "-c", "node services/$SERVICE/src/index.js"]
