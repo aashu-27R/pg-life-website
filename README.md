@@ -82,12 +82,8 @@ curl -X POST http://localhost:4005/reviews \
   -d '{"propertyId":"<LISTING_ID>","rating":5,"comment":"Great stay!"}'
 ```
 
-## Screenshots
-Add your own screenshots here (recommended for resume or GitHub):
-- `docs/screenshots/home.png`
-- `docs/screenshots/list.png`
-- `docs/screenshots/detail.png`
+## Architecture
+See `docs/architecture.md` for the system diagram and request flow.
 
-## Notes
-- The frontend is wired to the new microservices and no longer relies on the old MySQL schema.
-- Admin creation is allowed in dev via `ALLOW_ADMIN_SEED=true` (Docker default). Disable for production.
+## AWS Deployment
+See `docs/deployment_aws.md` for deployment notes.
