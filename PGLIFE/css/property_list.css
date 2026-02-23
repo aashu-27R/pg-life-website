@@ -4,17 +4,20 @@
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 30px;
-  background: #ffffff;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(255, 209, 102, 0.2), transparent 28%),
+    radial-gradient(circle at 8% 88%, rgba(20, 184, 143, 0.12), transparent 26%),
+    #ffffff;
   border-radius: 26px;
-  box-shadow: 0 18px 36px rgba(20, 48, 66, 0.12);
-  border: 1px solid rgba(20, 48, 66, 0.08);
+  box-shadow: 0 18px 36px rgba(23, 59, 45, 0.1);
+  border: 1px solid rgba(23, 59, 45, 0.08);
 }
 
 .list-tag {
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-size: 12px;
-  color: #ef476f;
+  color: #e76f51;
 }
 
 .list-hero-copy h1 {
@@ -27,7 +30,7 @@
 }
 
 .list-hero-card {
-  background: linear-gradient(120deg, rgba(239, 71, 111, 0.08), rgba(6, 214, 160, 0.16));
+  background: linear-gradient(120deg, rgba(255, 122, 89, 0.08), rgba(20, 184, 143, 0.14));
   border-radius: 20px;
   padding: 22px;
   display: grid;
@@ -55,10 +58,11 @@
   background: #ffffff;
   border-radius: 999px;
   padding: 10px 18px;
-  border: 1px solid rgba(20, 48, 66, 0.15);
+  border: 1px solid rgba(23, 59, 45, 0.12);
   text-decoration: none;
-  color: #143042;
-  box-shadow: 0 10px 20px rgba(20, 48, 66, 0.08);
+  color: #173b2d;
+  box-shadow: 0 10px 20px rgba(23, 59, 45, 0.07);
+  background-image: linear-gradient(180deg, #ffffff, #f8fff8);
 }
 
 .listing-grid {
@@ -72,8 +76,8 @@
   background: #ffffff;
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 18px 30px rgba(20, 48, 66, 0.12);
-  border: 1px solid rgba(20, 48, 66, 0.08);
+  box-shadow: 0 18px 30px rgba(23, 59, 45, 0.1);
+  border: 1px solid rgba(23, 59, 45, 0.08);
   display: grid;
   grid-template-rows: auto 1fr;
 }
@@ -92,7 +96,8 @@
   position: absolute;
   top: 16px;
   left: 16px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(23, 59, 45, 0.08);
   border-radius: 999px;
   padding: 6px 12px;
   font-size: 12px;
@@ -113,7 +118,7 @@
 }
 
 .listing-head span {
-  color: #ef476f;
+  color: #e76f51;
   font-weight: 700;
 }
 
@@ -144,7 +149,7 @@
   background: #ffffff;
   padding: 40px;
   border-radius: 22px;
-  box-shadow: 0 16px 28px rgba(20, 48, 66, 0.12);
+  box-shadow: 0 16px 28px rgba(23, 59, 45, 0.1);
   text-align: center;
 }
 
