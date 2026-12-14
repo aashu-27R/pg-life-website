@@ -1,6 +1,6 @@
 # PG Life — Curated PG Stays Platform
 
-A modern PG discovery platform with a microservice backend (JWT auth, role-based access, standardized errors) and an editorial‑style frontend. Built to be resume‑ready and scalable while staying demo‑friendly.
+A modern PG discovery platform with a microservice backend (JWT auth, role-based access, standardized errors) and an editorial‑style frontend.
 
 ## Highlights
 - Microservice architecture (Auth, Users, Listings, Bookings, Reviews)
@@ -83,7 +83,6 @@ curl -X POST http://localhost:4005/reviews \
 ```
 
 ## Architecture
-See `docs/architecture.md` for the system diagram and request flow.
-
-## AWS Deployment
-See `docs/deployment_aws.md` for deployment notes.
+Five backend services (Auth, Users, Listings, Bookings, Reviews) behind a PHP
+frontend, with Postgres, JWT auth, role based access, and a standardized error
+format across services. See `backend/README.md` for the backend layout.
